@@ -1,0 +1,3 @@
+/home/ubuntu/1_projects/xwr-rpc/build/CMakeFiles/rpc.dir
+/home/ubuntu/1_projects/xwr-rpc/build/CMakeFiles/edit_cache.dir
+/home/ubuntu/1_projects/xwr-rpc/build/CMakeFiles/rebuild_cache.dir
