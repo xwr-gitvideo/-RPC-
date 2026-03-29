@@ -55,11 +55,11 @@ public:
     const ServiceRegistryConfig* GetServiceRegistryConfig() const { return service_registry_config_.get(); }
 
 private:
-    uint16_t max_connections_ = 0;
-    string servers_ip_;
-    uint16_t servers_port_ = 0;
-    uint32_t timeout_ = 0;
-    string servers_name_prefix_;
+    uint16_t max_connections_ = 0;  //服务器最大连接数
+    string servers_ip_;             //服务器IP地址
+    uint16_t servers_port_ = 0;     //服务器端口
+    uint32_t timeout_ = 0;          //服务器超时时间（毫秒）
+    string servers_name_prefix_;    //服务器名称前缀（用于注册中心服务命名）
 
     std::unique_ptr<ThreadPoolConfig> thread_pool_config_;           // 线程池配置
     std::unique_ptr<ServiceRegistryConfig> service_registry_config_; // 注册中心配置

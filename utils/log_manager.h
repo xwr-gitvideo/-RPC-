@@ -20,25 +20,26 @@ using std::string;
 #define LOG_INFO(...) SPDLOG_INFO(__VA_ARGS__)
 #define LOG_WARN(...) SPDLOG_WARN(__VA_ARGS__)
 #define LOG_ERROR(...) SPDLOG_ERROR(__VA_ARGS__)
-#define LOG_FATAL(...) SPDLOG_FATAL(__VA_ARGS__)
+#define LOG_FATAL(...) SPDLOG_CRITICAL(__VA_ARGS__)
 
 // 客户端专用日志宏
-#define CLIENT_INFO(...) SPDLOG_INFO(__VA_ARGS__)
-#define CLIENT_DEBUG(...) SPDLOG_DEBUG(__VA_ARGS__)
-#define CLIENT_WARN(...) SPDLOG_WARN(__VA_ARGS__)
-#define CLIENT_ERROR(...) SPDLOG_ERROR(__VA_ARGS__)
-#define CLIENT_FATAL(...) SPDLOG_CRITICAL(__VA_ARGS__)
+#define CLIENT_INFO(...) SPDLOG_INFO("[CLIENT]" __VA_ARGS__)
+#define CLIENT_DEBUG(...) SPDLOG_DEBUG("[CLIENT]" __VA_ARGS__)
+#define CLIENT_WARN(...) SPDLOG_WARN("[CLIENT]" __VA_ARGS__)
+#define CLIENT_ERROR(...) SPDLOG_ERROR("[CLIENT]" __VA_ARGS__)
+#define CLIENT_FATAL(...) SPDLOG_CRITICAL("[CLIENT]" __VA_ARGS__)
 
 // 全特化，专门为 std::thread::id 类型提供了格式化实现，使其能够通过 fmt 库正确输出线程ID的字符串表示
 template <>
 struct fmt::formatter<std::thread::id> : fmt::formatter<string>
 {
     template <typename T>
+    // 将 std::thread::id 转换为字符串并格式化输出
     auto format(const std::thread::id &id, T &ctx)
     {
         std::ostringstream oss;
         oss << id;
-        return fmt::formatter<string>::format(oss.str(), ctx);
+        return fmt::formatter<string>::format(oss.str(), ctx); // 调用基类的格式化函数来处理字符串输出
     }
 };
 
@@ -93,7 +94,7 @@ public:
             }
 
             //设置日志格式
-            logger_->set_pattern("[%Y-%M-%d %H:%M:%S.%e] [%^%l%$] [%t] %v");
+            logger_->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%t] %v");
             logger_->set_level(spdlog::level::trace);
 
             //设置默认日志

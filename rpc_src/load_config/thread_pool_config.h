@@ -17,7 +17,10 @@ namespace cookrpc {
         ThreadPoolConfig() = default;
         ~ThreadPoolConfig() = default;
 
-        //从json对象中初始化线程池配置（注意：这里是json对象，不是文件）
+        //线程池的配置相对稳定，一旦确定后通常不需要频繁更改。因此，将配置信息以对象的形式传递可以满足这种稳定性需求，并且在程序启动时就可以完成初始化。
+        //注册服务、服务器和客户端这些组件的配置可能需要根据不同的环境（如开发、测试、生产）进行调整。通过使用外部配置文件，可以方便地在不同环境中切换配置，而不需要重新编译代码。
+
+        //从封装json配置文件对象中初始化线程池配置（注意：这里是json对象，不是文件）
         bool InitThreadPoolConfig(const nlohmann::json& config);
 
         //获取线程池配置参数

@@ -1,5 +1,4 @@
 #include "registry_config.h"
-#include "log_manager.h"
 #include <fstream>
 
 namespace cookrpc {

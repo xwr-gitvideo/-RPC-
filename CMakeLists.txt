@@ -1,10 +1,17 @@
 cmake_minimum_required(VERSION 3.10)
 project(xwr-rpc)
 
+# 确保使用 vcpkg
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+        CACHE STRING "Vcpkg toolchain file")
+endif()
+
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 输出详细信息（可选）
+# 输出详细信息
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
 # 查找包（vcpkg 自动处理）
@@ -13,7 +20,7 @@ find_package(fmt REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(Threads REQUIRED)
 
-# ===================== 关键修复：正确收集所有源文件 =====================
+# 收集所有源文件
 file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/utils/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/load_config/*.cpp"
@@ -21,10 +28,10 @@ file(GLOB_RECURSE SOURCES
 )
 
 # 创建可执行文件
-add_executable(rpc ${SOURCES})
+add_executable(rpc_test ${SOURCES})
 
-# ===================== 关键修复：正确链接库 =====================
-target_link_libraries(rpc 
+# 链接库
+target_link_libraries(rpc_test 
     PRIVATE 
     spdlog::spdlog
     fmt::fmt
@@ -32,8 +39,8 @@ target_link_libraries(rpc
     nlohmann_json::nlohmann_json
 )
 
-# 自动添加头文件包含路径（不需要手动 link 文件夹！）
-target_include_directories(rpc 
+# 自动添加头文件包含路径
+target_include_directories(rpc_test 
     PRIVATE
     ${PROJECT_SOURCE_DIR}
     ${PROJECT_SOURCE_DIR}/utils
@@ -41,7 +48,4 @@ target_include_directories(rpc
     ${PROJECT_SOURCE_DIR}/rpc_src/core
 )
 
-# 输出到项目根目录
-set_target_properties(rpc PROPERTIES 
-    RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}
-)
+# cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg

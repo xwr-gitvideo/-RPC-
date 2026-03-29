@@ -5,9 +5,9 @@
 #include <fstream>
 #include <cstdint>
 #include <nlohmann/json.hpp>
-#include "log_manager.h"
 #include "thread_pool_config.h"
 #include "registry_config.h"
+#include "log_manager.h"
 
 using std::cout;
 using std::endl;
@@ -23,7 +23,7 @@ namespace cookrpc {
             return instance;
         }
 
-        //初始化
+        //从配置文件加载RPC客户端配置参数(注意：这里是文件路径)
         bool InitRpcClientConfig(const string& config_filename);
 
         //禁止拷贝和移动构造函数及赋值运算符

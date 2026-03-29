@@ -5,6 +5,7 @@
 #include <vector>
 #include <cstdint>
 #include <iostream>
+#include "log_manager.h"
 
 using std::string;
 using std::vector;
@@ -22,8 +23,8 @@ namespace cookrpc {
 
     //注册节点配置信息
     struct RegistryInfo {
-        string address;        // 注册中心主机地址
-        uint16_t port;      // 注册中心端口
+        string address;        // 主机地址
+        uint16_t port;         // 端口
     };
     
     class ServiceRegistryConfig {
@@ -31,7 +32,7 @@ namespace cookrpc {
         ServiceRegistryConfig() = default;
         ~ServiceRegistryConfig() = default;
 
-        //从json对象中初始化注册中心配置(注意：这里是文件路径)
+        //从json配置文件中初始化注册中心配置(注意：这里是文件路径)
         bool InitRegistryConfig(const string& config_file);
 
         //设置注册中心配置参数
