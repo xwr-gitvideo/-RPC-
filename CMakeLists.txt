@@ -15,16 +15,22 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
 # 查找包（vcpkg 自动处理）
-find_package(spdlog REQUIRED)
-find_package(fmt REQUIRED)
-find_package(nlohmann_json REQUIRED)
-find_package(Threads REQUIRED)
+find_package(spdlog CONFIG REQUIRED)
+find_package(fmt CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+# find_package(zookeeper CONFIG REQUIRED)
+
+# 查找系统 zookeeper 库（vcpkg 没有安装）
+find_path(ZOOKEEPER_INCLUDE_DIR NAMES zookeeper/zookeeper.h)
+find_library(ZOOKEEPER_LIBRARY NAMES zookeeper_mt)
 
 # 收集所有源文件
 file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/utils/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/load_config/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
+    #"${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/registry/*.cpp"
+    "${PROJECT_SOURCE_DIR}/test/*.cpp"
 )
 
 # 创建可执行文件
@@ -37,6 +43,8 @@ target_link_libraries(rpc_test
     fmt::fmt
     Threads::Threads
     nlohmann_json::nlohmann_json
+    ${ZOOKEEPER_LIBRARY}
+
 )
 
 # 自动添加头文件包含路径
@@ -46,6 +54,7 @@ target_include_directories(rpc_test
     ${PROJECT_SOURCE_DIR}/utils
     ${PROJECT_SOURCE_DIR}/rpc_src/load_config
     ${PROJECT_SOURCE_DIR}/rpc_src/core
+    ${PROJECT_SOURCE_DIR}/rpc_src/registry
 )
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg
