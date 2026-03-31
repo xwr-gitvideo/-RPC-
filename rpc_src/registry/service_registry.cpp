@@ -158,6 +158,7 @@ bool ServiceRegistry::ensurePath(const std::string& path) {
         LOG_ERROR("Failed to check path existence: {}, error code: {}", path, ret);
         return false;
     }
+    
 }
 
 //创建节点
