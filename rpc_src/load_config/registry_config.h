@@ -50,6 +50,7 @@ namespace cookrpc {
         std::vector<RegistryInfo> registry_nodes_; // 注册中心节点列表
         std::string service_name_;                 // 服务名称
         std::string service_version_;              // 服务版本
+        
     };
 
 } //namespace cookrpc
