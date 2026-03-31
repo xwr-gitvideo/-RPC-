@@ -30,6 +30,8 @@ file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/rpc_src/load_config/*.cpp"
     #"${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/registry/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer/*.cpp"
+    
     "${PROJECT_SOURCE_DIR}/test/*.cpp"
 )
 
@@ -55,6 +57,7 @@ target_include_directories(rpc_test
     ${PROJECT_SOURCE_DIR}/rpc_src/load_config
     ${PROJECT_SOURCE_DIR}/rpc_src/core
     ${PROJECT_SOURCE_DIR}/rpc_src/registry
+    ${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer
 )
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg
