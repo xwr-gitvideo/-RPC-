@@ -15,6 +15,7 @@ namespace cookrpc
     public:
         WeightedRoundRobinLoadBalancer() : current_index_(0) {}
 
+        // 实现 select 方法，根据权重选择一个实例进行返回
         std::string select(const std::vector<std::string> &instances) override
         {
             if (instances.empty())
