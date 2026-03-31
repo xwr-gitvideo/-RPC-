@@ -7,7 +7,6 @@
 
 namespace cookrpc
 {
-
     // 负载均衡器工厂映射表
     std::mutex LoadBalancer::mutex_;
     std::shared_ptr<LoadBalancer> LoadBalancer::instance_ = nullptr;
