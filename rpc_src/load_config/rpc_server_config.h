@@ -9,12 +9,6 @@
 #include <vector>
 #include <cstdint>
 
-using std::cout;
-using std::endl;
-using std::cerr;
-using std::string;
-using std::vector;
-
 namespace cookrpc {
 
 class RpcServerConfig {
@@ -26,7 +20,7 @@ public:
     }
 
     //初始化(从配置文件加载)
-    bool InitRpcServerConfig(const string &config_file);
+    bool InitRpcServerConfig(const std::string &config_file);
 
     //禁止拷贝和移动构造函数及赋值运算符
     RpcServerConfig(const RpcServerConfig &) = delete;
@@ -36,17 +30,17 @@ public:
 
     //设置配置参数
     void SetMaxConnections(uint16_t max_connections) { max_connections_ = max_connections; }
-    void SetServersIp(const string &servers_ip) { servers_ip_ = servers_ip; }
+    void SetServersIp(const std::string &servers_ip) { servers_ip_ = servers_ip; }
     void SetServersPort(uint16_t servers_port) { servers_port_ = servers_port; }
     void SetTimeout(uint32_t timeout) { timeout_ = timeout; }
-    void SetServersNamePrefix(const string &servers_name_prefix) { servers_name_prefix_ = servers_name_prefix; }
+    void SetServersNamePrefix(const std::string &servers_name_prefix) { servers_name_prefix_ = servers_name_prefix; }
 
     //获取配置参数
     uint16_t GetMaxConnections() const { return max_connections_; }
-    const string &GetServersIp() const { return servers_ip_; }
+    const std::string &GetServersIp() const { return servers_ip_; }
     uint16_t GetServersPort() const { return servers_port_; }
     uint32_t GetTimeout() const { return timeout_; }
-    const string &GetServersNamePrefix() const { return servers_name_prefix_; }
+    const std::string &GetServersNamePrefix() const { return servers_name_prefix_; }
 
     //获取线程池配置对象
     const ThreadPoolConfig* GetThreadPoolConfig() const { return thread_pool_config_.get(); }
@@ -56,10 +50,10 @@ public:
 
 private:
     uint16_t max_connections_ = 0;  //服务器最大连接数
-    string servers_ip_;             //服务器IP地址
+    std::string servers_ip_;             //服务器IP地址
     uint16_t servers_port_ = 0;     //服务器端口
     uint32_t timeout_ = 0;          //服务器超时时间（毫秒）
-    string servers_name_prefix_;    //服务器名称前缀（用于注册中心服务命名）
+    std::string servers_name_prefix_;    //服务器名称前缀（用于注册中心服务命名）
 
     std::unique_ptr<ThreadPoolConfig> thread_pool_config_;           // 线程池配置
     std::unique_ptr<ServiceRegistryConfig> service_registry_config_; // 注册中心配置

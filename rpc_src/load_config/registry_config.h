@@ -7,12 +7,6 @@
 #include <iostream>
 #include "log_manager.h"
 
-using std::string;
-using std::vector;
-using std::cout;
-using std::cerr;
-using std::endl;
-
 namespace cookrpc {
     //负载均衡策略枚举
     enum class LoadBalanceStrategy {
@@ -23,7 +17,7 @@ namespace cookrpc {
 
     //注册节点配置信息
     struct RegistryInfo {
-        string address;        // 主机地址
+        std::string address;        // 主机地址
         uint16_t port;         // 端口
     };
     
@@ -33,16 +27,16 @@ namespace cookrpc {
         ~ServiceRegistryConfig() = default;
 
         //从json配置文件中初始化注册中心配置(注意：这里是文件路径)
-        bool InitRegistryConfig(const string& config_file);
+        bool InitRegistryConfig(const std::string& config_file);
 
         //设置注册中心配置参数
-        void SetServiceName(const string& service_name) { service_name_ = service_name;}
-        void SetServiceVersion(const string& service_version) { service_version_ = service_version; }
+        void SetServiceName(const std::string& service_name) { service_name_ = service_name;}
+        void SetServiceVersion(const std::string& service_version) { service_version_ = service_version; }
       
         //获取注册中心配置参数
-        const string& GetServiceName() const { return service_name_;}
-        const string& GetServiceVersion() const { return service_version_; }
-        const vector<RegistryInfo>& GetRegistryNodes() const { return registry_nodes_; }
+        const std::string& GetServiceName() const { return service_name_;}
+        const std::string& GetServiceVersion() const { return service_version_; }
+        const std::vector<RegistryInfo>& GetRegistryNodes() const { return registry_nodes_; }
         size_t GetRestryNodeSize() const { return registry_nodes_.size(); }
 
 
@@ -53,9 +47,9 @@ namespace cookrpc {
         ServiceRegistryConfig& operator=(ServiceRegistryConfig&&) = delete;
         
     private:
-        vector<RegistryInfo> registry_nodes_; // 注册中心节点列表
-        string service_name_;                 // 服务名称
-        string service_version_;              // 服务版本
+        std::vector<RegistryInfo> registry_nodes_; // 注册中心节点列表
+        std::string service_name_;                 // 服务名称
+        std::string service_version_;              // 服务版本
     };
 
 } //namespace cookrpc

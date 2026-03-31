@@ -3,7 +3,7 @@
 
 namespace cookrpc {
 
-    bool ServiceRegistryConfig::InitRegistryConfig(const string& config_file) {
+    bool ServiceRegistryConfig::InitRegistryConfig(const std::string& config_file) {
         try {
             //打开文件
             std::ifstream file(config_file);

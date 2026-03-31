@@ -29,7 +29,8 @@ ServiceRegistry::ServiceRegistry(const std::string& zk_hosts) : zk_handle_(nullp
         }
 
         //4.等待连接建立，最多等待10秒，如果连接成功则继续，否则输出警告信息
-        for (int i = 0; !is_connected_ && i < 5; ++i) {
+        int max_wait_time = 10;
+        for (int i = 0; !is_connected_ && i < max_wait_time; ++i) {
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }
 

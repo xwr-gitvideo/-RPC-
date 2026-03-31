@@ -5,11 +5,6 @@
 #include "log_manager.h"
 #include <nlohmann/json.hpp>
 
-using std::string;
-using std::cout;
-using std::cerr;
-using std::endl;
-
 namespace cookrpc {
 
     class ThreadPoolConfig {

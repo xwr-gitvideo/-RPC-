@@ -3,7 +3,7 @@
 
 namespace cookrpc {
 
-    bool RpcClientConfig::InitRpcClientConfig(const string& config_filename) {
+    bool RpcClientConfig::InitRpcClientConfig(const std::string& config_filename) {
         try {
             //打开文件
             std::ifstream file(config_filename);
@@ -29,8 +29,8 @@ namespace cookrpc {
                 return false;
             }
 
-            if (retry_times < 0) {
-                LOG_ERROR("Invalid retry_times: {}", retry_times);
+            if (retry_times_ < 0) {
+                LOG_ERROR("Invalid retry_times: {}", retry_times_);
                 return false;
             }
 
@@ -40,7 +40,7 @@ namespace cookrpc {
             }
 
             LOG_INFO("RPC Client Config loaded: zk_host={}, zk_port={}, timeout_ms={}, retry_times={}",
-                zk_host_, zk_port_, timeout_ms_, retry_times);
+                zk_host_, zk_port_, timeout_ms_, retry_times_);
 
             return true;
         } catch (const std::exception& e) {
