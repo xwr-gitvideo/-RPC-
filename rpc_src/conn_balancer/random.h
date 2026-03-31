@@ -11,7 +11,7 @@ namespace cookrpc
         // 构造函数，初始化随机数生成器
         RandomLoadBalancer() : rd_(), gen_(rd_()) {}
 
-        // 从实例列表中随机选择一个返回
+        // 从实例列表中随机选择一个实例返回
         std::string select(const std::vector<std::string> &instances) override
         {
             if (instances.empty())
@@ -26,5 +26,4 @@ namespace cookrpc
         std::random_device rd_; // 随机数种子
         std::mt19937 gen_;      // 随机数生成器
     };
-
 }
