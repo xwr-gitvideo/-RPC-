@@ -26,6 +26,5 @@ int main() {
               thread_pool_config->GetMaxThreads(),
               thread_pool_config->GetCoreThreads());
 
-
     return 0;
 }
