@@ -18,5 +18,22 @@
         "keep_alive_time": 60
     },
     "load_balance_strategy": "round",
-    "register_config": "../config/servers.json"
+    "register_config": "../config/servers.json",
+    "service_registry": {
+        "service_name": "UserService",
+        "registry_nodes": [
+            {
+                "address": "192.168.1.100",
+                "port": 8001
+            },
+            {
+                "address": "192.168.1.101",
+                "port": 8001
+            },
+            {
+                "address": "192.168.1.102",
+                "port": 8001
+            }
+        ]
+    }
 }
