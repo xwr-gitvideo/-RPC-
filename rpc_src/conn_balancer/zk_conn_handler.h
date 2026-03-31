@@ -125,4 +125,5 @@ namespace cookrpc {
         std::mutex watch_mutex_;               //保护 watched_namespace_ 访问
 
     };
-}
+
+} // namespace cookrpc
