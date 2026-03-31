@@ -123,4 +123,5 @@ namespace cookrpc
             return servers[0]; // 发生错误时返回第一个实例作为后备
         }
     }
-}
+
+} // namespace cookrpc

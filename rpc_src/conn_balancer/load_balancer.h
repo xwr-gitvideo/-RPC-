@@ -41,7 +41,5 @@ namespace cookrpc {
         LoadBalancer& operator=(const LoadBalancer& ) = delete;
     };
 
-
-
     
 } //namespace cookrpc
