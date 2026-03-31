@@ -12,7 +12,7 @@ namespace cookrpc
         // 构造函数，初始化原子索引为0
         RoundRobinLoadBalancer() : current_index_(0) {}
 
-        // 选择一个服务实例，采用轮询方式分配
+        // 采用轮询方式分配
         std::string select(const std::vector<std::string> &instances) override
         {
             if (instances.empty())
