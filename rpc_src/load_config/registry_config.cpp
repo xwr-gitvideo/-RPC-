@@ -46,6 +46,7 @@ namespace cookrpc {
             
         } catch (const std::exception& e) {
             LOG_ERROR("Failed to initialize ServiceRegistryConfig: {}", e.what());
+            
             return false;
         }
     }
