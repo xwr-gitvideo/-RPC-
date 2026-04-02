@@ -72,7 +72,7 @@ public:
             //创建控制台日志记录器
             auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
             if (!console_sink) {
-                cerr << "Failed to create console sink" << endl；
+                cerr << "Failed to create console sink" << endl;
                 return false;
             }
 

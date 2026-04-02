@@ -18,6 +18,9 @@ set(CMAKE_VERBOSE_MAKEFILE ON)
 find_package(spdlog CONFIG REQUIRED)
 find_package(fmt CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
+find_package(protobuf CONFIG REQUIRED)
+find_package(zstd CONFIG REQUIRED)
+
 # find_package(zookeeper CONFIG REQUIRED)
 
 # 查找系统 zookeeper 库（vcpkg 没有安装）
@@ -31,7 +34,12 @@ file(GLOB_RECURSE SOURCES
     #"${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/registry/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer/*.cpp"
-    
+    "${PROJECT_SOURCE_DIR}/rpc_src/thread_pool/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/compress_data/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/encrypt/*.cpp"
+    "${PROJECT_SOURCE_DIR}/protos/*.cc"
+    "${PROJECT_SOURCE_DIR}/rpc_src/serializer/*.cpp"
+
     "${PROJECT_SOURCE_DIR}/test/*.cpp"
 )
 
@@ -45,6 +53,8 @@ target_link_libraries(rpc_test
     fmt::fmt
     Threads::Threads
     nlohmann_json::nlohmann_json
+    protobuf::libprotobuf
+    zstd
     ${ZOOKEEPER_LIBRARY}
 
 )
@@ -58,6 +68,11 @@ target_include_directories(rpc_test
     ${PROJECT_SOURCE_DIR}/rpc_src/core
     ${PROJECT_SOURCE_DIR}/rpc_src/registry
     ${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer
+    ${PROJECT_SOURCE_DIR}/rpc_src/thread_pool
+    ${PROJECT_SOURCE_DIR}/rpc_src/compress_data
+    ${PROJECT_SOURCE_DIR}/rpc_src/encrypt
+    ${PROJECT_SOURCE_DIR}/protos
+    ${PROJECT_SOURCE_DIR}/rpc_src/serializer
 )
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg
