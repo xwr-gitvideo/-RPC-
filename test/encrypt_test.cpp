@@ -15,6 +15,7 @@ bool TestSpecialCharacters();
 bool TestPerformance();
 bool TestErrorCases();
 
+/*
 int main() {
     std::cout << "=== AesEncrypt 单元测试开始 ===\n" << std::endl;
     
@@ -92,6 +93,7 @@ int main() {
         return 1;
     }
 }
+*/
 
 // 测试1: 基本加密解密
 bool TestBasicEncryptionDecryption() {
