@@ -39,6 +39,7 @@ file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/rpc_src/encrypt/*.cpp"
     "${PROJECT_SOURCE_DIR}/protos/*.cc"
     "${PROJECT_SOURCE_DIR}/rpc_src/serializer/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/protocol/*.cpp"
 
     "${PROJECT_SOURCE_DIR}/test/*.cpp"
 )
@@ -73,6 +74,7 @@ target_include_directories(rpc_test
     ${PROJECT_SOURCE_DIR}/rpc_src/encrypt
     ${PROJECT_SOURCE_DIR}/protos
     ${PROJECT_SOURCE_DIR}/rpc_src/serializer
+    ${PROJECT_SOURCE_DIR}/rpc_src/protocol
 )
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg

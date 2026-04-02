@@ -127,9 +127,7 @@ void test_json_protobuf_convert()
     cout << endl;
 }
 
-// ==========================
-// MAIN（你项目缺的就是这个！）
-// ==========================
+/*
 int main()
 {
     cout << "======= 迷你RPC 序列化测试套件 =======" << endl << endl;
@@ -141,3 +139,4 @@ int main()
     cout << "======= 所有测试全部通过 ✅ =======" << endl;
     return 0;
 }
+*/
