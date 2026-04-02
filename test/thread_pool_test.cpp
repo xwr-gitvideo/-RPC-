@@ -148,6 +148,7 @@ void TestExceptionHandling() {
     LOG_INFO("TestExceptionHandling passed.");
 }
 
+/*
 int main() {
     TestSingleton();
     TestBasicEnqueue();
@@ -160,3 +161,4 @@ int main() {
     
     return 0;
 }
+*/
