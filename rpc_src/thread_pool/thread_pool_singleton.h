@@ -7,7 +7,7 @@ namespace thread_pool {
     class ThreadPoolSingleton {
     public:
         //获取实例：提供一个全局访问点来获取线程池实例，支持默认配置和自定义配置两种方式
-        static ThreadPool& getInstance();
+        static ThreadPool& getInstance(size_t threads = std::thread::hardware_concurrency());
         static ThreadPool& getInstance(const ThreadPoolStruct& config);
 
         //初始化,使用默认配置或自定义配置初始化线程池实例，返回是否成功
@@ -35,6 +35,13 @@ namespace thread_pool {
         static void resume() { instance_->resume(); }
         static bool shutdown(std::chrono::milliseconds timeout = std::chrono::milliseconds::max()) { return instance_->shutdown(timeout); }
         static void stopNow() { instance_->stopNow(); }
+
+        //检查线程池是否已经初始化
+        static bool exists() {
+            std::lock_guard<std::mutex> lock(mutex_);
+            return static_cast<bool>(instance_);
+        }
+
         
         //禁止复制和移动构造函数以及赋值运算符，以防止单例对象被意外复制或移动
         ThreadPoolSingleton(const ThreadPoolSingleton&) = delete;

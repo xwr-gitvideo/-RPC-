@@ -1,4 +1,4 @@
-#include "thread_pool_singlethon.h"
+#include "thread_pool_singleton.h"
 #include "thread_pool.h"
 #include "log_manager.h"
 #include <iostream>

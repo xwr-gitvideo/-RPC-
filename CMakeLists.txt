@@ -31,7 +31,6 @@ find_library(ZOOKEEPER_LIBRARY NAMES zookeeper_mt)
 file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/utils/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/load_config/*.cpp"
-    #"${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/registry/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/thread_pool/*.cpp"
@@ -40,6 +39,7 @@ file(GLOB_RECURSE SOURCES
     "${PROJECT_SOURCE_DIR}/protos/*.cc"
     "${PROJECT_SOURCE_DIR}/rpc_src/serializer/*.cpp"
     "${PROJECT_SOURCE_DIR}/rpc_src/protocol/*.cpp"
+    "${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
 
     "${PROJECT_SOURCE_DIR}/test/*.cpp"
 )
@@ -75,6 +75,7 @@ target_include_directories(rpc_test
     ${PROJECT_SOURCE_DIR}/protos
     ${PROJECT_SOURCE_DIR}/rpc_src/serializer
     ${PROJECT_SOURCE_DIR}/rpc_src/protocol
+    ${PROJECT_SOURCE_DIR}/rpc_src/service
 )
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg

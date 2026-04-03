@@ -1,4 +1,4 @@
-#include "thread_pool_singlethon.h"
+#include "thread_pool_singleton.h"
 
 namespace thread_pool {
 
@@ -6,10 +6,10 @@ namespace thread_pool {
     std::mutex ThreadPoolSingleton::mutex_; // 初始化静态互斥锁
 
     //默认初始化
-    ThreadPool& ThreadPoolSingleton::getInstance() {
+    ThreadPool& ThreadPoolSingleton::getInstance(size_t threads) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (!instance_) {
-            instance_ = std::make_unique<ThreadPool>(); // 使用默认配置创建线程池实例
+            instance_ = std::make_unique<ThreadPool>(threads); // 使用指定线程数创建线程池实例
             return *instance_; // 初始化成功
         }
         return *instance_; // 已经初始化过了，返回线程池实例
@@ -28,7 +28,7 @@ namespace thread_pool {
     bool ThreadPoolSingleton::init() {
         std::lock_guard<std::mutex> lock(mutex_);
         if (!instance_) {
-            instance_ = std::make_unique<ThreadPool>(); // 使用默认配置创建线程池实例
+            instance_ = std::make_unique<ThreadPool>(std::thread::hardware_concurrency()); // 使用硬件并发线程数创建线程池实例
             return true; // 初始化成功
         }
         return false; // 已经初始化过了，返回false

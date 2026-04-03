@@ -124,6 +124,7 @@ void TestMagicNumberValidation() {
     LOG_INFO("✅ Magic number validation test passed");
 }
 
+/*
 // 主函数：执行所有测试
 int main() {
     LOG_INFO("=== Starting RPC Protocol Unit Tests ===");
@@ -136,3 +137,5 @@ int main() {
     LOG_INFO("=== All RPC Protocol Tests Passed! 🎉 ===");
     return 0;
 }
+
+*/
