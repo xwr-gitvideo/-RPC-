@@ -47,7 +47,7 @@ namespace cookrpc {
     private:
         bool handleEcho(const std::string& args, std::string& result) {
             try {
-                // 1.解析JSON请求参数
+                // 1.解析JSON请求参数(反序列化)，假设请求参数是一个包含"message"字段的JSON对象
                 nlohmann::json request = nlohmann::json::parse(args);
 
                 // 2.从请求中提取消息内容
