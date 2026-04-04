@@ -36,7 +36,8 @@ namespace cookrpc {
         std::future<bool> handleRpcRequestAsync(const std::string& service_name, 
                                                 const std::string& method_name, 
                                                 const std::string& args, 
-                                                std::shared_ptr<std::string>& result);
+                                                std::shared_ptr<std::string>& result, 
+                                                thread_pool::TaskPriority priority = thread_pool::TaskPriority::MEDIUM);
 
         //获取线程池统计信息
         thread_pool::ThreadPool::Stats getThreadPoolStats() const;
@@ -143,11 +144,12 @@ namespace cookrpc {
         return true;
     }
 
-    //处理RPC请求(异步版本)的实现
+    //处理RPC请求(异步版本)的实现，异步需要智能指针来保证result在异步任务执行期间的生命周期,并且需要优先级参数来支持不同优先级的任务调度
     std::future<bool> ServiceManager::handleRpcRequestAsync(const std::string& service_name, 
                                                             const std::string& method_name, 
                                                             const std::string& args, 
-                                                            std::shared_ptr<std::string>& result) {
+                                                            std::shared_ptr<std::string>& result, 
+                                                            thread_pool::TaskPriority priority) {
         // 1.确保线程池已经初始化
         if (!thread_pool::ThreadPoolSingleton::exists()) {
             thread_pool::ThreadPoolSingleton::init();
@@ -155,7 +157,7 @@ namespace cookrpc {
         }
 
         // 2. 提交异步任务到线程池
-        return thread_pool::ThreadPoolSingleton::getInstance(std::thread::hardware_concurrency()).enqueue(thread_pool::TaskPriority::HIGH, 
+        return thread_pool::ThreadPoolSingleton::getInstance(std::thread::hardware_concurrency()).enqueue(priority, 
             [this,service_name, method_name, args, result]() -> bool {
                 return this->handleRpcRequestSync(service_name, method_name, args, *result);
             });

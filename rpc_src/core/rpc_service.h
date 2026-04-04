@@ -58,7 +58,7 @@ namespace cookrpc {
                 response["echo"] = "Welcome to CookRpc"; // 响应中包含一个欢迎消息
                 response["message"] = message; // 将请求中的消息原样返回
 
-                // 4.将响应对象序列化为字符串并返回
+                // 4.将响应对象（序列化）为字符串并返回
                 result = response.dump();
                 return true;
 
