@@ -12,8 +12,8 @@ namespace cookrpc {
 
         // 检查连接是否存在
         std::lock_guard<std::mutex> lock(mutex_);
-        if (connections_.find(connection) != connections_.end()) {
-            LOG_WARN("Connection with fd {} already exists, skipping add", connection->getFd());
+        if (connections_.find(connection->GetFd()) != connections_.end()) {
+            LOG_WARN("Connection with fd {} already exists, skipping add", connection->GetFd());
             return;
         }
 
@@ -50,7 +50,7 @@ namespace cookrpc {
         std::lock_guard<std::mutex> lock(mutex_);
         for (auto& it : connections_) {
             if (it.second) {
-                it->second->Close();
+                it.second->Close();
             }
         }
         connections_.clear();
@@ -64,7 +64,7 @@ namespace cookrpc {
 
     // 析构函数实现
     ConnectionManager::~ConnectionManager() {
-        closeAllConnections();
+        CloseAllConnections();
     }
 
 } // namespace cookrpc

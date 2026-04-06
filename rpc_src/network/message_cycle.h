@@ -10,7 +10,7 @@
 #include "connection_manager.h"
 #include "log_manager.h"
 #include "rpc_protocol.h"
-#include "server_manager.h"
+#include "service_manager.h"
 #include "error_code.h"
 #include "thread_pool_singleton.h"
 #include <netinet/tcp.h>
@@ -50,6 +50,8 @@ namespace cookrpc {
         // 处理RPC请求的异步版本，使用线程池执行RPC请求处理逻辑，避免阻塞事件循环线程
         void HandleRpcRequestAsync(const std::shared_ptr<Connection>& conn, const RpcRequest& request);
 
+        // 获取当前监听的文件描述符数量
+        size_t GetListenFdCount() const;
 
     private:
         //平台相关的事件处理函数

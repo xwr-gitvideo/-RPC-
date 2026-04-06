@@ -315,15 +315,15 @@ namespace cookrpc {
     void MessageCycle::HandleRpcRequestAsync(const std::shared_ptr<Connection>& conn,
         const RpcRequest& request) {
         // 确保线程池已初始化
-        if (!meeting_ctrl::ThreadPoolSingleton::exists()) {
-            meeting_ctrl::ThreadPoolSingleton::init(std::thread::hardware_concurrency());
+        if (!thread_pool::ThreadPoolSingleton::exists()) {
+            thread_pool::ThreadPoolSingleton::init();
             LOG_INFO("ThreadPool initialized in MessageCycle with {} threads",
                 std::thread::hardware_concurrency());
         }
 
         // 使用高优先级异步处理RPC请求
-        auto future = meeting_ctrl::ThreadPoolSingleton::getInstance().enqueue(
-            meeting_ctrl::TaskPriority::HIGH,
+        auto future = thread_pool::ThreadPoolSingleton::getInstance().enqueue(
+            thread_pool::TaskPriority::HIGH,
             [this, conn, request]() {
                 this->HandleRpcRequestSync(conn, request);
             }
@@ -362,7 +362,7 @@ namespace cookrpc {
 
             // 使用ServiceManager的同步处理方法，避免双重异步
             std::string result;
-            bool success = ServiceManager::GetInstance().HandleRpcRequest(
+            bool success = ServiceManager::getInstance().handleRpcRequest(
                 request.getServiceName(),
                 request.getMethodName(),
                 request.getPayload(),

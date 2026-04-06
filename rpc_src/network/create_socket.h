@@ -34,6 +34,10 @@ namespace cookrpc {
         //析构函数
         ~CreateSocket();
 
+        //构造函数
+        CreateSocket(const std::string &servers_name_prefix, const std::string &servers_ip, uint16_t servers_port, int servers_max_connections, int socket_timeout_ms);
+        CreateSocket(const RpcServerConfig &config);
+
 
     private:
         // 初始化服务器套接字（核心实现）
@@ -44,11 +48,6 @@ namespace cookrpc {
 
         // 设置客户端套接字选项
         bool SetClientSocketOptions(int client_fd);
-
-        //构造函数
-        CreateSocket(const std::string &servers_name_prefix, const std::string &servers_ip, uint16_t servers_port, int servers_max_connections, int socket_timeout_ms);
-        CreateSocket(const RpcServerConfig &config);
-
 
     private:
         int fd_;                           // 服务器套接字文件描述符

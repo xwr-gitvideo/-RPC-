@@ -273,9 +273,13 @@ namespace cookrpc {
     ServiceRegistry* ZkConnHandler::getOrCreateServiceRegistry() {
         std::lock_guard<std::mutex> lock(mutex_);
 
+        if (!zk_client_) {
+            ensureZkConnection(); // 先确保连接建立
+        }
+
         //如果ServiceRegistry实例不存在，则创建一个新的实例
         if (!service_registry_) {
-            service_registry_ = std::make_unique<ServiceRegistry>(zh_host_ + ":" + std::to_string(zk_port_));
+            service_registry_ = std::make_unique<ServiceRegistry>(zk_client_);
             LOG_INFO("Created new ServiceRegistry instance");
         }
         return service_registry_.get();
@@ -293,8 +297,12 @@ namespace cookrpc {
 
         //否则，尝试创建一个新的ServiceRegistry实例
         try {
+            if (!zk_client_) {
+                ensureZkConnection(); // 先确保连接建立
+            }
+
             //1.创建ServiceRegistry实例
-            service_registry_ = std::make_unique<ServiceRegistry>(zh_host_ + ":" + std::to_string(zk_port_));
+            service_registry_ = std::make_unique<ServiceRegistry>(zk_client_);
 
             //2.等待建立连接(ZooKeeper连接是异步的，可能需要一些时间才能完成连接)，这里简单地等待一段时间，实际应用中可以使用更复杂的机制（例如条件变量）来等待连接完成
             std::this_thread::sleep_for(std::chrono::seconds(1));

@@ -12,6 +12,9 @@ class ServiceRegistry {
         // 构造函数，接受 ZooKeeper 服务器的地址（例如 "localhost:2181"）并初始化连接。
         ServiceRegistry(const std::string& zk_hosts); 
 
+        // 构造函数重载，接受一个已经存在的 ZooKeeper 连接句柄，允许复用连接。
+        ServiceRegistry(zhandle_t* existing_zk_handle);
+
         // 析构函数，负责关闭与 ZooKeeper 服务器的连接并进行必要的清理工作。
         ~ServiceRegistry(); 
 
@@ -44,5 +47,6 @@ class ServiceRegistry {
     private:
         zhandle_t *zk_handle_;              // 这是与 ZooKeeper 服务器建立连接后的核心操作句柄(钥匙)，所有 ZooKeeper 操作（创建、删除、监听节点等）都需要通过它来执行。
         static const std::string ROOT_PATH; // 根路径:"/cookrpc" 定义了 ZooKeeper 中的根节点路径，也就是 /cookrpc，所有服务注册的节点都挂在这个根节点下。
-        bool is_connected_;                 // 连接状态 标记当前客户端与 ZooKeeper 服务器的连接状态
+        bool is_connected_;                 // 连接状态 标记当前客户端与 ZooKeeper 服务器的连接状态 
+        bool is_reused_connection_ = false; // 标记是否复用连接（通过第二个构造函数传入的连接句柄）
 };

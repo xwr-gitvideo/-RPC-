@@ -1,6 +1,6 @@
 #include "create_socket.h"
 #include <sys/socket.h>
-#include <unisted.h>
+#include <unistd.h>
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <cstring>
@@ -92,7 +92,7 @@ namespace cookrpc {
         LOG_INFO("Server socket created successfully, fd: {}" , fd_);
 
         // 2. 设置服务器套接字选项
-        if (!setServerSocketOptions()) {
+        if (!SetServerSocketOptions()) {
             LOG_ERROR("Failed to set server socket options");
             ::close(fd_);
             fd_ = -1;
@@ -170,7 +170,7 @@ namespace cookrpc {
         }
 
         // 设置客户端套接字选项
-        if (!setClientSocketOptions(client_fd)) {
+        if (!SetClientSocketOptions(client_fd)) {
             LOG_ERROR("Failed to set client socket options for fd: {}", client_fd);
             ::close(client_fd);
             return -1;

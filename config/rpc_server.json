@@ -4,11 +4,13 @@
     "servers_port": 8989,
     "max_connections": 800000,
     "timeout": 5000,
+
+    "zk_host": "127.0.0.1",
+    "zk_port": 2181,
+    "zk_namespace": "/cookrpc",
+
     "scheduler": {
-        "zk_namespace": "/cookrpc",
         "retry_interval": 1000,
-        "zk_host": "localhost",
-        "zk_port": 2181,
         "load_balance_strategy": "round"
     },
     "thread_pool": {
@@ -18,22 +20,5 @@
         "keep_alive_time": 60
     },
     "load_balance_strategy": "round",
-    "register_config": "../config/servers.json",
-    "service_registry": {
-        "service_name": "UserService",
-        "registry_nodes": [
-            {
-                "address": "192.168.1.100",
-                "port": 8001
-            },
-            {
-                "address": "192.168.1.101",
-                "port": 8001
-            },
-            {
-                "address": "192.168.1.102",
-                "port": 8001
-            }
-        ]
-    }
+    "register_config": "../config/servers.json"
 }

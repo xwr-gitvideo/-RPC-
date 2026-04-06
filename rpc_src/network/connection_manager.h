@@ -43,7 +43,7 @@ namespace cookrpc {
 
     private:
         std::unordered_map<int, std::shared_ptr<Connection>> connections_; // 连接映射，键为文件描述符
-        std::mutex mutex_; // 保护连接映射的互斥锁
+        mutable std::mutex mutex_; // 保护连接映射的互斥锁
         
     };
 

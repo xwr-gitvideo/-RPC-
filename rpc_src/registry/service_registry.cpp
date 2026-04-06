@@ -39,26 +39,33 @@ ServiceRegistry::ServiceRegistry(const std::string& zk_hosts) : zk_handle_(nullp
         } else {
             LOG_INFO("Connected to Zookeeper: {}", zk_hosts);
         }
-    
+    }
+
+ServiceRegistry::ServiceRegistry(zhandle_t* existing_zk_handle)
+    : zk_handle_(existing_zk_handle), is_connected_(true) {
+    is_reused_connection_ = true;
+    // 直接复用传入的 ZooKeeper 连接句柄，不需要调用 zookeeper_init 来创建新的连接
+    if (!zk_handle_) {
+        LOG_ERROR("ServiceRegistry received null zk handle!");
+        is_connected_ = false;
+        return;
+    }
+
+    // 直接复用连接，不需要 zookeeper_init！
+    LOG_INFO("ServiceRegistry: Reused existing ZooKeeper connection");
 }
 
 //析构函数
 ServiceRegistry::~ServiceRegistry() {
     if (zk_handle_) {
-        try {
-            LOG_INFO("Closing ZooKeeper connection");
-            zookeeper_close(zk_handle_); // 关闭与 ZooKeeper 服务器的连接,自动删除所有临时节点
-            zk_handle_ = nullptr; // 将句柄置空，防止悬空指针
-            LOG_INFO("ZooKeeper connection closed successfully");
-
-        } catch (const std::exception& e) {
-            LOG_ERROR("Exception while closing ZooKeeper connection: {}", e.what());
-            zk_handle_ = nullptr; // 即使发生异常也要确保句柄被置空
-
-        } catch (...) {
-            LOG_ERROR("Unknown error occurred while closing ZooKeeper connection");
-            zk_handle_ = nullptr; // 确保句柄被置空
+        // 只关闭自己创建的连接
+        if (!is_reused_connection_) {
+            try {
+                zookeeper_close(zk_handle_);
+            }
+            catch (...) {}
         }
+        zk_handle_ = nullptr;
     }
 }
 

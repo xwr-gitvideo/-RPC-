@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(xwr-rpc)
+project(cookrpc VERSION 1.0)
 
 # 确保使用 vcpkg
 if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
@@ -7,75 +7,119 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
         CACHE STRING "Vcpkg toolchain file")
 endif()
 
-
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 输出详细信息
-set(CMAKE_VERBOSE_MAKEFILE ON)
+if(APPLE)
+    set(CMAKE_OSX_ARCHITECTURES "arm64")
+    
+    # 添加编译定义
+    add_definitions(-DTHREADED)
+    add_definitions(-DZK_DEPRECATED=1)
+endif()
 
-# 查找包（vcpkg 自动处理）
-find_package(spdlog CONFIG REQUIRED)
-find_package(fmt CONFIG REQUIRED)
+# 使用 vcpkg 查找所有依赖
+find_package(Protobuf CONFIG REQUIRED)
+find_package(absl CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
-find_package(protobuf CONFIG REQUIRED)
+find_package(spdlog CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
+# find_package(zookeeper CONFIG REQUIRED)  # 使用 vcpkg 的 ZooKeeper
 
-# find_package(zookeeper CONFIG REQUIRED)
-
-# 查找系统 zookeeper 库（vcpkg 没有安装）
+# 重点：使用系统 ZooKeeper，不用 find_package
 find_path(ZOOKEEPER_INCLUDE_DIR NAMES zookeeper/zookeeper.h)
 find_library(ZOOKEEPER_LIBRARY NAMES zookeeper_mt)
 
-# 收集所有源文件
-file(GLOB_RECURSE SOURCES
-    "${PROJECT_SOURCE_DIR}/utils/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/load_config/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/registry/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/thread_pool/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/compress_data/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/encrypt/*.cpp"
-    "${PROJECT_SOURCE_DIR}/protos/*.cc"
-    "${PROJECT_SOURCE_DIR}/rpc_src/serializer/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/protocol/*.cpp"
-    "${PROJECT_SOURCE_DIR}/rpc_src/core/*.cpp"
 
-    "${PROJECT_SOURCE_DIR}/test/*.cpp"
+# 设置源代码目录
+set(RPC_SOURCE_DIR ${CMAKE_SOURCE_DIR}/rpc_src)
+
+# 收集公共源文件（排除 core 目录，因为它包含 main 文件）
+file(GLOB_RECURSE COMMON_SOURCES
+    "${RPC_SOURCE_DIR}/compress_data/*.cpp"
+    "${RPC_SOURCE_DIR}/conn_balancer/*.cpp"
+    "${RPC_SOURCE_DIR}/encrypt/*.cpp"
+    "${RPC_SOURCE_DIR}/load_config/*.cpp"
+    "${RPC_SOURCE_DIR}/network/*.cpp"
+    "${RPC_SOURCE_DIR}/protocol/*.cpp"
+    "${RPC_SOURCE_DIR}/registry/*.cpp"
+    "${RPC_SOURCE_DIR}/service/*.cpp"
+    "${RPC_SOURCE_DIR}/thread_pool/*.cpp"
+    "${RPC_SOURCE_DIR}/serializer/*.cpp"
+    "${CMAKE_SOURCE_DIR}/utils/*.cpp"
+    "${CMAKE_SOURCE_DIR}/protos/*.cc"
+
+)
+
+# 过滤掉测试文件和 demo 文件
+list(FILTER COMMON_SOURCES EXCLUDE REGEX ".*test.*\\.cpp$")
+list(FILTER COMMON_SOURCES EXCLUDE REGEX ".*demo.*\\.cpp$")
+list(FILTER COMMON_SOURCES EXCLUDE REGEX ".*main\\.cpp$")
+
+# 收集客户端和服务器特定源文件
+set(CLIENT_SOURCES
+    ${RPC_SOURCE_DIR}/core/rpc_client.cpp
+    ${RPC_SOURCE_DIR}/core/client_main.cpp
+)
+
+set(SERVER_SOURCES
+    ${RPC_SOURCE_DIR}/core/servers_main.cpp
 )
 
 # 创建可执行文件
-add_executable(rpc_test ${SOURCES})
-
-# 链接库
-target_link_libraries(rpc_test 
-    PRIVATE 
-    spdlog::spdlog
-    fmt::fmt
-    Threads::Threads
-    nlohmann_json::nlohmann_json
-    protobuf::libprotobuf
-    zstd
-    ${ZOOKEEPER_LIBRARY}
-
+add_executable(rpc_server 
+    ${COMMON_SOURCES}
+    ${SERVER_SOURCES}
 )
 
-# 自动添加头文件包含路径
-target_include_directories(rpc_test 
-    PRIVATE
-    ${PROJECT_SOURCE_DIR}
-    ${PROJECT_SOURCE_DIR}/utils
-    ${PROJECT_SOURCE_DIR}/rpc_src/load_config
-    ${PROJECT_SOURCE_DIR}/rpc_src/core
-    ${PROJECT_SOURCE_DIR}/rpc_src/registry
-    ${PROJECT_SOURCE_DIR}/rpc_src/conn_balancer
-    ${PROJECT_SOURCE_DIR}/rpc_src/thread_pool
-    ${PROJECT_SOURCE_DIR}/rpc_src/compress_data
-    ${PROJECT_SOURCE_DIR}/rpc_src/encrypt
-    ${PROJECT_SOURCE_DIR}/protos
-    ${PROJECT_SOURCE_DIR}/rpc_src/serializer
-    ${PROJECT_SOURCE_DIR}/rpc_src/protocol
-    ${PROJECT_SOURCE_DIR}/rpc_src/service
+add_executable(rpc_client 
+    ${COMMON_SOURCES}
+    ${CLIENT_SOURCES}
 )
+
+
+# 设置包含目录和链接库
+foreach(target rpc_server rpc_client)
+    target_include_directories(${target} PRIVATE
+        ${PROJECT_SOURCE_DIR}
+        ${RPC_SOURCE_DIR}
+        ${RPC_SOURCE_DIR}/compress_data
+        ${RPC_SOURCE_DIR}/conn_balancer
+        ${RPC_SOURCE_DIR}/core
+        ${RPC_SOURCE_DIR}/encrypt
+        ${RPC_SOURCE_DIR}/load_config
+        ${RPC_SOURCE_DIR}/network
+        ${RPC_SOURCE_DIR}/protocol
+        ${RPC_SOURCE_DIR}/registry
+        ${RPC_SOURCE_DIR}/serializer
+        ${RPC_SOURCE_DIR}/service
+        ${RPC_SOURCE_DIR}/thread_pool
+        ${CMAKE_SOURCE_DIR}/utils
+        ${CMAKE_SOURCE_DIR}/protos
+        ${Protobuf_INCLUDE_DIRS}
+        ${ZOOKEEPER_INCLUDE_DIR}
+    )
+
+    target_link_libraries(${target} PRIVATE
+        protobuf::libprotobuf
+        nlohmann_json::nlohmann_json
+        spdlog::spdlog
+        fmt::fmt
+        Threads::Threads
+        ${ZOOKEEPER_LIBRARY}
+        $<IF:$<TARGET_EXISTS:zstd::libzstd_shared>,zstd::libzstd_shared,zstd::libzstd_static>
+    )
+
+    target_compile_options(${target} PRIVATE
+        -Wno-deprecated-declarations
+        -Wno-unused-parameter
+    )
+
+    target_compile_definitions(${target} PRIVATE
+        THREADED
+        ZK_DEPRECATED=1
+    )
+endforeach()
+
 
 # cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/vcpkg/scripts/buildsystems/vcpkg.cmake # 通过该命令可以让CMake自动使用vcpkg

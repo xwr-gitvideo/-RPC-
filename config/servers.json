@@ -1,14 +1,11 @@
 {
-    "service_name": "cookrpc_service",
-    "service_version": "1.0.0",
-    "registry_nodes": [
-        {
-            "address": "124.221.19.77", 
-            "port": 8989
-        },
-        {
-            "address": "0.0.0.0",
-            "port": 8989
-        }
-    ]
+  "zk_host": "127.0.0.1",
+  "zk_port": 2181,
+  "zk_namespace": "/cookrpc",
+  "services": [
+    {
+      "name": "cookrpc_service",
+      "version": "1.0.0"
+    }
+  ]
 }

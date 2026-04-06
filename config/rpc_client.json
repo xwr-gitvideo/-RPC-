@@ -1,5 +1,5 @@
 {
-"zk_host": "localhost",
+"zk_host": "127.0.0.1",
 "zk_port": 2181,
 "zk_namespace": "/cookrpc/cookrpc_service",
 "server_port": 8989,

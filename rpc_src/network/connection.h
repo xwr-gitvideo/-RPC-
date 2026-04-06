@@ -48,7 +48,8 @@ namespace cookrpc {
         }
 
         // 写入数据
-        bool Write(const RpcResponse& response);
+        bool Write(const std::string &data);
+        bool Write(const RpcResponse &response);
 
         // 检查连接是否有效
         bool IsValid() const { return state_ == State::CONNECTED && fd_ > 0; }

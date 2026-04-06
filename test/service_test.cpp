@@ -1,5 +1,6 @@
 #include "service_manager.h"
 #include "rpc_service.h"
+#include "thread_pool.h"
 #include <cassert>
 #include <iostream>
 #include <future>
@@ -72,17 +73,30 @@ void ServiceTest_UnknownService() {
 void ServiceTest_ConcurrentRequests() {
     std::cout << "Test 6: Concurrent Requests" << std::endl;
     auto& mgr = cookrpc::ServiceManager::getInstance();
-    std::string args = R"({"message":"Async Hello"})";
+    std::string args = R"({"message":"Async Hello "})";
+    std::string args2 = R"({"message":"Async Hello World "})";
+    std::string args3 = R"({"message":"Async Hello World abc "})";
 
     //  每个任务独立一个 result，不共享，就不会崩溃！
     std::vector<std::future<bool>> futures;
     std::vector<std::shared_ptr<std::string>> results;
 
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < 50; ++i) {
         auto result = std::make_shared<std::string>();
         results.push_back(result);
-        futures.push_back(mgr.handleRpcRequestAsync("RpcService", "Echo", args, result));
+        futures.push_back(mgr.handleRpcRequestAsync("RpcService", "Echo", args3, result, thread_pool::TaskPriority::MEDIUM));
     }
+        for (int i = 0; i < 50; ++i) {
+        auto result = std::make_shared<std::string>();
+        results.push_back(result);
+        futures.push_back(mgr.handleRpcRequestAsync("RpcService", "Echo", args2, result, thread_pool::TaskPriority::LOW));
+    }
+        for (int i = 0; i < 50; ++i) {
+        auto result = std::make_shared<std::string>();
+        results.push_back(result);
+        futures.push_back(mgr.handleRpcRequestAsync("RpcService", "Echo", args, result, thread_pool::TaskPriority::HIGH));
+    }
+
 
     for (auto& future : futures) {
         bool success = future.get();

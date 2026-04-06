@@ -31,12 +31,10 @@ using std::string;
 
 // 全特化，专门为 std::thread::id 类型提供了格式化实现，使其能够通过 fmt 库正确输出线程ID的字符串表示
 template <>
-struct fmt::formatter<std::thread::id> : fmt::formatter<string>
-{
+struct fmt::formatter<std::thread::id> : fmt::formatter<string> {
     template <typename T>
     // 将 std::thread::id 转换为字符串并格式化输出
-    auto format(const std::thread::id &id, T &ctx)
-    {
+    auto format(const std::thread::id& id, T& ctx) {
         std::ostringstream oss;
         oss << id;
         return fmt::formatter<string>::format(oss.str(), ctx); // 调用基类的格式化函数来处理字符串输出
@@ -44,21 +42,17 @@ struct fmt::formatter<std::thread::id> : fmt::formatter<string>
 };
 
 // 日志管理类
-class Logger
-{
+class Logger {
 public:
     // 通过该函数获取单例实例
-    static Logger &GetInstance()
-    {
+    static Logger& GetInstance() {
         static Logger instance;
         return instance;
     }
 
     // 初始化日志系统
-    bool Init(const string &log_dir = "../logs")
-    {
-        try
-        {
+    bool Init(const string& log_dir = "../logs") {
+        try {
             //创建日志目录
             std::filesystem::path log_path(log_dir);
             //检查目录是否存在，不存在则创建
@@ -86,7 +80,7 @@ public:
                 return false;
             }
 
-            std::vector<spdlog::sink_ptr> sinks = {console_sink, file_sink};
+            std::vector<spdlog::sink_ptr> sinks = { console_sink, file_sink };
             logger_ = std::make_shared<spdlog::logger>("main", sinks.begin(), sinks.end());
             if (!logger_) {
                 cerr << "Failed to create logger" << endl;
@@ -102,15 +96,16 @@ public:
 
             return true;
 
-        } catch(const std::exception& e) {
+        }
+        catch (const std::exception& e) {
             cerr << "错误: " << e.what() << endl;
             return false;
         }
-        
+
     }
 
-    Logger(const Logger &) = delete;
-    Logger &operator=(const Logger &) = delete;
+    Logger(const Logger&) = delete;
+    Logger& operator=(const Logger&) = delete;
 
 private:
     Logger() = default;
